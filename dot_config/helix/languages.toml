@@ -1,0 +1,35 @@
+[[language]]
+name = "java"
+scope = "source.java"
+file-types = ["java"]
+roots = ["pom.xml", "build.gradle", ".git"]
+language-servers = [ "jdtls" ]
+auto-format = true
+formatter = { command = "google-java-format", args = ["-"] }
+indent = { tab-width = 2, unit = "  " }
+
+[language-server.jdtls]
+command = "/home/ian-kelwin/.local/share/jdtls/bin/jdtls"
+
+[language-server.jdtls.config.initializationOptions]
+bundles = [
+  "/home/ian-kelwin/Documentos/java-debug/com.microsoft.java.debug.plugin/target/com.microsoft.java.debug.plugin-0.53.2.jar"
+]
+
+[[language]]
+name = "c-sharp"
+auto-format = true
+language-servers = [ "omnisharp" ]
+formatter = { command = "csharpier", args = ["--write-stdout"] }
+
+[language-server.omnisharp]
+command = "OmniSharp"
+args = [ "-lsp" ]
+
+
+[[language]]
+name = "json"
+auto-format = true
+
+[language-server.vscode-json-language-server.config]
+provideFormatter = true

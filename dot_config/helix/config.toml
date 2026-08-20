@@ -1,0 +1,29 @@
+
+theme = "catppuccin_mocha"
+
+[editor]
+color-modes = true
+end-of-line-diagnostics = "hint"
+auto-format = true
+
+[editor.soft-wrap]
+enable = true
+wrap-indicator = "-- \t\t\t↪ "
+max-indent-retain = 0
+
+[editor.inline-diagnostics]
+cursor-line = "warning"
+
+[editor.lsp]
+display-inlay-hints = true
+
+[keys.normal]
+C-y = [
+    ':sh rm -f /tmp/yazi-file',
+    ':insert-output yazi "%{buffer_name}" --chooser-file=/tmp/yazi-file',
+    ':sh printf "\x1b[?1049h\x1b[?2004h" > /dev/tty',
+    ':open %sh{cat /tmp/yazi-file}',
+    ':redraw',
+    ':set mouse false',
+    ':set mouse true',
+]
