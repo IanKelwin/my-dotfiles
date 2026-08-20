@@ -13,4 +13,4 @@ a file in `~/.config/i3/config` just a changes file added to chezmoi's repositor
 
 Now, how to send my dotfiles in remote repository to my PC? just install  chezme and run command:
 `chezmoi init --aply <url-your-repository-dotfiles>` automation your files
-loading.
+loaded.
