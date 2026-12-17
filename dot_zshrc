@@ -112,16 +112,18 @@ source $ZSH/oh-my-zsh.sh
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
-export JAVA_HOME="/usr/share/jdk-25.0.1+8"
-export PATH=$PATH:$JAVA_HOME/bin
-export PATH=$PATH:"/home/ian-kelwin/.local/share/jdtls/bin"
+if [ -d "/usr/share/jdk-25.0.1+8" ]; then
+  export JAVA_HOME="/usr/share/jdk-25.0.1+8"
+  export PATH="$PATH:$JAVA_HOME/bin"
+fi
+export PATH="$PATH:$HOME/.local/share/jdtls/bin"
 
 export vblack_mode=0
 
 export IDEA_PATH=~/.local/share/dea-IU-253.30387.90
-export PATH=$PATH:IDEA_PATH/bin
+export PATH="$PATH:$IDEA_PATH/bin"
 export PATH="$PATH:/opt/nvim-linux-x86_64/bin"
-export ROFI_PATH="/home/ian-kelwin/.config/rofi/launchers/type-1/launcher.sh"
+export ROFI_PATH="$HOME/.config/rofi/launchers/type-1/launcher.sh"
 
 
 # O GOROOT deve ser a PASTA onde o Go está instalado
@@ -139,8 +141,8 @@ alias aug="sudo apt upgrade"
 alias test="echo \"teste do alias\""
 alias wezterm='flatpak run org.wezfurlong.wezterm'
 alias as="/usr/audio-share-server-cmd/bin/as-cmd"
-alias obsync="rclone sync /home/ian-kelwin/Documentos/ian obsidian:Obsidian -c  --progress"
-alias obsclone="rclone sync obsidian:Obsidian /home/ian-kelwin/Documentos/ian -c --progress"
+alias obsync="rclone sync $HOME/Documentos/ian obsidian:Obsidian -c  --progress"
+alias obsclone="rclone sync obsidian:Obsidian $HOME/Documentos/ian -c --progress"
 alias z="zoxide"
 
 
@@ -162,10 +164,10 @@ alias cl='clear && $SysCalInfo'
 alias clear='clear && $SysCalInfo'
 
 
-fastfetch
+command -v fastfetch >/dev/null 2>&1 && fastfetch
 
 # pnpm
-export PNPM_HOME="/home/ian-kelwin/.local/share/pnpm"
+export PNPM_HOME="$HOME/.local/share/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
@@ -179,7 +181,9 @@ export SDKMAN_DIR="$HOME/.sdkman"
 if [ -e /home/ian-kelwin/.nix-profile/etc/profile.d/nix.sh ]; then . /home/ian-kelwin/.nix-profile/etc/profile.d/nix.sh; fi # added by Nix installer
 
 # AC
-eval "$(/home/ian-kelwin/Documentos/projetos/ac/ac config zsh)"
-eval "$(zoxide init zsh)"
+if [ -x "$HOME/Documentos/projetos/ac/ac" ]; then
+  eval "$("$HOME/Documentos/projetos/ac/ac" config zsh)"
+fi
+command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh)"
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
