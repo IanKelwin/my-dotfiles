@@ -30,7 +30,22 @@ fi
 if [[ ! -d "$zsh_custom/plugins/zsh-syntax-highlighting" ]]; then
   git clone --depth=1 https://github.com/zsh-users/zsh-syntax-highlighting.git "$zsh_custom/plugins/zsh-syntax-highlighting"
 fi
+# SDKMAN + Spring Boot CLI
+export SDKMAN_DIR="$HOME/.sdkman"
 
+if [[ ! -s "$SDKMAN_DIR/bin/sdkman-init.sh" ]]; then
+  echo "Installing SDKMAN..."
+  curl -s "https://get.sdkman.io?ci=true&rcupdate=false" | bash
+fi
+
+source "$SDKMAN_DIR/bin/sdkman-init.sh"
+
+if ! sdk list springboot 2>/dev/null | grep -q 'installed'; then
+  echo "Installing Spring Boot CLI..."
+  sdk install springboot
+else
+  echo "Spring Boot CLI is already installed."
+fi
 if [[ ! -d "$zsh_custom/themes/spaceship-prompt" ]]; then
   git clone --depth=1 https://github.com/spaceship-prompt/spaceship-prompt.git "$zsh_custom/themes/spaceship-prompt"
 fi
