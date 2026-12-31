@@ -46,6 +46,27 @@ if ! sdk list springboot 2>/dev/null | grep -q 'installed'; then
 else
   echo "Spring Boot CLI is already installed."
 fi
+
+# Doom Emacs
+DOOM_DIR="$HOME/.config/emacs"
+
+if [[ ! -d "$DOOM_DIR" ]]; then
+  echo "Installing Doom Emacs..."
+
+  git clone --depth 1 https://github.com/doomemacs/core "$DOOM_DIR"
+
+  "$DOOM_DIR/bin/doom" install
+else
+  echo "Doom Emacs is already installed."
+fi
+
+# Add Doom CLI to PATH
+if ! grep -qF 'export PATH="$HOME/.config/emacs/bin:$PATH"' "$HOME/.zshrc" 2>/dev/null; then
+  echo 'export PATH="$HOME/.config/emacs/bin:$PATH"' >> "$HOME/.zshrc"
+fi
+
+export PATH="$DOOM_DIR/bin:$PATH"
+
 if [[ ! -d "$zsh_custom/themes/spaceship-prompt" ]]; then
   git clone --depth=1 https://github.com/spaceship-prompt/spaceship-prompt.git "$zsh_custom/themes/spaceship-prompt"
 fi
