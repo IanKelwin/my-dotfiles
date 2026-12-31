@@ -94,28 +94,24 @@ if [[ -s "$SDKMAN_DIR/bin/sdkman-init.sh" ]]; then
 
     echo "Initializing SDKMAN..."
 
-    # FIX: SDKMAN accesses variables that may not exist.
-    # Temporarily disable nounset to avoid unbound variable errors.
-    set +u
+    # SDKMAN reads unset internal variables, so disable nounset only here.
+    (
+        set +u
+        source "$SDKMAN_DIR/bin/sdkman-init.sh"
 
-    source "$SDKMAN_DIR/bin/sdkman-init.sh"
+        echo "SDKMAN initialized successfully."
 
-    # Restore nounset protection.
-    set -u
+        # ==================================
+        # Spring Boot CLI
+        # ==================================
 
-    echo "SDKMAN initialized successfully."
-
-    # ==================================
-    # Spring Boot CLI
-    # ==================================
-
-    if [[ ! -d "$SDKMAN_DIR/candidates/springboot" ]]; then
-        echo "Installing Spring Boot CLI..."
-        sdk install springboot
-    else
-        echo "Spring Boot CLI is already installed."
-    fi
-
+        if [[ ! -d "$SDKMAN_DIR/candidates/springboot" ]]; then
+            echo "Installing Spring Boot CLI..."
+            sdk install springboot
+        else
+            echo "Spring Boot CLI is already installed."
+        fi
+    )
 else
     echo "ERROR: SDKMAN installation failed."
     exit 1
