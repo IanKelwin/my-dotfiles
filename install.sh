@@ -136,7 +136,7 @@ fi
 if [[ ! -f "$DOOM_DIR/init.el" ]]; then
     echo "Installing Doom Emacs..."
 
-    "$DOOM_DIR/bin/doom" install
+    "$DOOM_DIR/bin/doom" install --no-env
 else
     echo "Doom Emacs is already configured."
 fi
